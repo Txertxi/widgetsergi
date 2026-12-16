@@ -111,24 +111,25 @@ object ClockRenderer {
             c.restore()
         }
 
-        // Índexs d'hora (el de les 3 queda substituït per la finestreta de la data)
+               // Índexs: triangle a les 12, ratlla a les 6 i a les 9, punt gros a la resta.
+        // A les 3 no n'hi ha: hi va la finestreta de la data.
         val bar = Paint(Paint.ANTI_ALIAS_FLAG)
         bar.color = WHITE
         for (i in 0 until 12) {
             if (i == 3) continue
             c.save()
             c.rotate(i * 30f, 200f, 200f)
-            if (i == 0) {
-                val tri = Path()
-                tri.moveTo(186f, 62f)
-                tri.lineTo(214f, 62f)
-                tri.lineTo(200f, 96f)
-                tri.close()
-                c.drawPath(tri, bar)
-            } else if (i % 3 == 0) {
-                c.drawRoundRect(RectF(192f, 62f, 208f, 106f), 3f, 3f, bar)
-            } else {
-                c.drawRoundRect(RectF(194f, 62f, 206f, 100f), 3f, 3f, bar)
+            when (i) {
+                0 -> {
+                    val tri = Path()
+                    tri.moveTo(184f, 62f)
+                    tri.lineTo(216f, 62f)
+                    tri.lineTo(200f, 100f)
+                    tri.close()
+                    c.drawPath(tri, bar)
+                }
+                6, 9 -> c.drawRoundRect(RectF(192f, 62f, 208f, 106f), 3f, 3f, bar)
+                else -> c.drawCircle(200f, 84f, 11f, bar)
             }
             c.restore()
         }
